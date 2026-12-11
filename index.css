@@ -1,0 +1,709 @@
+/* ========================================================================
+   Theme colors and browser defaults
+   ======================================================================== */
+:root {
+  --color-blue: #3d5afe;
+  --color-dark: #212121;
+  --color-gray: #616161;
+  --color-muted: #9e9e9e;
+
+  box-sizing: border-box;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  font-size: calc(min(100vw, 1920px) / 120);
+  background: linear-gradient(#3d5afe 50%, #212121 50%);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  font-family: Hind, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: var(--color-gray);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Interactive links and CTA states */
+a {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+    transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+a:focus-visible {
+  outline: 3px solid #ffeb3b;
+  outline-offset: 5px;
+  border-radius: 0.25rem;
+}
+
+.hero-navigation a:hover,
+.hero-navigation a:focus-visible,
+.section-footer a:hover,
+.section-footer a:focus-visible,
+.section-banner a:hover,
+.section-banner a:focus-visible,
+.section-footer .footer__read-more:hover,
+.section-footer .footer__read-more:focus-visible {
+  color: #ffeb3b;
+}
+
+.hero__logo-urho,
+.hero__hero-menu,
+.section-social a {
+  display: block;
+}
+
+.hero__logo-urho img,
+.hero__hero-menu img,
+.section-social a img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__logo-urho:hover,
+.hero__hero-menu:hover,
+.section-social a:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.hero__get-a-quote:hover,
+.hero__get-a-quote:focus-visible {
+  color: var(--color-blue);
+  background: #fff;
+  box-shadow: 0 0.75rem 1.5rem rgba(20, 34, 130, 0.25);
+  transform: translateY(-3px);
+}
+
+.hero__get-a-quote {
+  background: rgba(255, 255, 255, 0.14);
+  border-width: 2px !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0.45rem 1rem rgba(20, 34, 130, 0.2);
+}
+
+.hero__read-more:hover,
+.hero__read-more:focus-visible,
+.features__learn-more:hover,
+.features__learn-more:focus-visible,
+.highlights__view-more:hover,
+.highlights__view-more:focus-visible,
+.highlights__read-more:hover,
+.highlights__read-more:focus-visible,
+.technology__learn-more:hover,
+.technology__learn-more:focus-visible {
+  background: #212121;
+  color: #fff;
+  box-shadow: 0 0.75rem 1.5rem rgba(33, 33, 33, 0.2);
+  transform: translateY(-3px);
+}
+
+.technology__learn-more {
+  border: 2px solid var(--color-blue);
+  box-shadow: 0 0.55rem 1.25rem rgba(61, 90, 254, 0.28);
+  font-weight: 600;
+}
+
+.technology__learn-more:hover,
+.technology__learn-more:focus-visible {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+.banner__read-more:hover,
+.banner__read-more-2:hover,
+.banner__read-more:focus-visible,
+.banner__read-more-2:focus-visible {
+  color: #ffeb3b;
+  transform: translateX(4px);
+}
+
+.blog-thumbnail-link {
+  display: block;
+  border-radius: 0.25rem;
+  transform-origin: center;
+}
+
+.blog-thumbnail-link:hover,
+.blog-thumbnail-link:focus-visible {
+  background: #c4c4c4;
+  box-shadow: 0 0.75rem 1.5rem rgba(33, 33, 33, 0.18);
+  transform: translateY(-6px) scale(1.02);
+}
+
+.section-blog h3 a {
+  transition: color 180ms ease;
+}
+
+.section-blog h3 a:hover,
+.section-blog h3 a:focus-visible {
+  color: var(--color-blue);
+}
+
+.section-clients img {
+  opacity: 1;
+  filter: grayscale(0.15) contrast(1.12);
+  transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.section-clients img:hover,
+.section-clients img:focus-visible {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: translateY(-4px) scale(1.04);
+}
+
+a:active {
+  transform: scale(0.97);
+}
+
+a.is-pressed {
+  transform: scale(0.95);
+}
+
+.hero-navigation {
+  display: contents;
+}
+
+.hero-navigation a {
+  display: block;
+  z-index: 10;
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
+}
+
+.hero-navigation a:hover,
+.hero-navigation a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ========================================================================
+   Shared layout primitives
+   ======================================================================== */
+.page-section {
+  position: relative;
+  width: 100%;
+}
+
+.section-content {
+  position: relative;
+  width: 120rem;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.positioned-item {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ========================================================================
+   Reusable typography, color, and alignment utilities
+   ======================================================================== */
+.text-display { font-size: 5.625rem; }
+.heading-large { font-size: 4.375rem; }
+.heading-medium { font-size: 1.5rem; }
+.text-large { font-size: 1.375rem; }
+.text-body { font-size: 1.25rem; }
+.text-small { font-size: 1.0625rem; }
+
+.font-bold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.text-uppercase { text-transform: uppercase; }
+
+.text-dark { color: var(--color-dark); }
+.text-gray { color: var(--color-gray); }
+.text-blue { color: var(--color-blue); }
+.text-white { color: #fff; }
+.text-light-blue { color: #e3f2fd; }
+.text-muted { color: var(--color-muted); }
+.text-light-gray { color: #f5f5f5; }
+
+.centered-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.layer-top { z-index: 3; }
+
+/* Keep image elements predictable when absolutely positioned. */
+img.positioned-item {
+  display: block;
+  max-width: none;
+}
+
+/* Reusable styles for repeated elements */
+.line-height-copy { line-height: 1.75rem; }
+.line-height-heading { line-height: 2rem; }
+.line-height-display { line-height: 5rem; }
+.text-center { text-align: center; }
+.icon-square { width: 5rem; height: 5rem; }
+.brand-logo-size { width: 10rem; height: 4.375rem; }
+.navigation-arrow-size { width: 1rem; height: 0.875rem; }
+.checkmark-icon-size { width: 2.125rem; height: 1.75rem; }
+.blog-thumbnail-size { width: 20.625rem; height: 15.625rem; }
+.large-panel-size { width: 30rem; height: 26.875rem; }
+.feature-tile-size { width: 30rem; height: 30.5rem; }
+.surface-white { background: #fff; }
+.surface-placeholder { background: #d9d9d9; }
+.surface-light-gray { background: #cecece; }
+.surface-blue { background: #3d5afe; }
+.surface-dark { background: #212121; }
+.surface-gray { background: #9e9e9e; }
+/* Section heights */
+.section-hero { height: 67.5625rem; }
+.section-about { height: 82.3125rem; }
+.section-banner { height: 30.5rem; }
+.section-features { height: 71.5rem; }
+.section-portfolio { height: 83rem; }
+.section-highlights { height: 113.3125rem; }
+.section-technology { height: 36.375rem; z-index: 2; }
+.section-clients { height: 32.5rem; }
+.section-testimonials { height: 65.75rem; }
+.section-blog { height: 64.25rem; }
+.section-social { height: 9.3125rem; }
+.section-footer { height: 48.1875rem; }
+/* Hero section layout */
+.section-hero .hero__shape-dots-diamond { left:60.1875rem; top:50.1875rem; width:16.5rem; height:16.5rem; }
+.section-hero .hero__shape-circle-big { left:93rem; top:41.3125rem; width:15rem; height:15rem; }
+.section-hero .hero__hero-person { left:66.5625rem; top:10rem; width:48.75rem; height:57.5rem; }
+.section-hero .hero__shape-triangle-big { left:38.5rem; top:14rem; width:5.625rem; height:6.25rem; }
+.section-hero .hero__shape-triangle-small { left:34.5rem; top:15.9375rem; width:2.125rem; height:2.375rem; }
+.section-hero .hero__shape-zigzag-double { left:32rem; top:59.75rem; width:12.125rem; height:2.75rem; }
+.section-hero .hero__hero-menu { left:110.3125rem; top:36.125rem; width:3.75rem; height:2.3125rem; }
+.section-hero .hero__logo-urho { left:5.9375rem; top:3.875rem; width:5.4375rem; height:3.125rem; }
+.section-hero .hero__home { left:38.125rem; top:4.6844rem; }
+.section-hero .hero__about { left:44.625rem; top:4.7469rem; }
+.section-hero .hero__portfolio { left:51.4375rem; top:4.7469rem; }
+.section-hero .hero__blog { left:59.6875rem; top:4.7469rem; }
+.section-hero .hero__services { left:65.3125rem; top:4.7469rem; }
+.section-hero .hero__contact { left:73.25rem; top:4.6844rem; }
+.section-hero .hero__get-a-quote { left:105.1875rem; top:3.9375rem; width:8.4375rem; height:3.1875rem; border:1.5PX solid #fff; border-radius:0.375rem; }
+.section-hero .hero__offer-for-individual { left:15.9375rem; top:23.3094rem; letter-spacing:0.0094rem; }
+.section-hero .hero__we-create-great-better-solutions { left:15.9375rem; top:26.8328rem; line-height:5.625rem; }
+.section-hero .hero__the-sense-of-advertising-changes-e { left:15.9375rem; top:39.9969rem; letter-spacing:-0.0093rem; line-height:1.875rem; }
+.section-hero .hero__read-more { left:15.9375rem; top:47.3125rem; width:16.625rem; height:4.3125rem; border-radius:0.375rem; }
+
+/* About section layout */
+.section-about .about__shape-1 { left:15.9375rem; top:9.3125rem; width:30rem; height:47.5rem; }
+.section-about .about__shape-2 { left:23.5rem; top:25.5rem; width:30rem; height:47.5rem; border:0.5rem solid #fff; box-sizing:border-box; }
+.section-about .about__find-out-more { left:61rem; top:11.9344rem; letter-spacing:0.0144rem; }
+.section-about .about__about-our-agency-and-why-us { left:60.9375rem; top:14.9672rem; }
+.section-about .about__thoughtful-and-consistent-advertis { left:60.9375rem; top:28.1219rem; letter-spacing:-0.0073rem; line-height:1.875rem; }
+.section-about .about__scissors { left:60.9375rem; top:35.9375rem; }
+.section-about .about__creative-tools { left:60.9375rem; top:42.4387rem; }
+.section-about .about__we-only-have-the-latest-tools-made { left:60.875rem; top:45.8438rem; letter-spacing:-0.0184rem; }
+.section-about .about__feather { left:83.4375rem; top:35.9375rem; }
+.section-about .about__image-building { left:83.4375rem; top:42.4387rem; }
+.section-about .about__we-will-create-a-brand-image-for-y { left:83.4375rem; top:45.8438rem; letter-spacing:-0.0152rem; }
+.section-about .about__computer { left:60.9375rem; top:55.3125rem; }
+.section-about .about__web-design { left:60.9375rem; top:61.8137rem; }
+.section-about .about__we-will-design-an-original-look-fo { left:60.9375rem; top:65.2188rem; letter-spacing:-0.0141rem; }
+.section-about .about__gear { left:83.4375rem; top:55.3125rem; }
+.section-about .about__website-positioning { left:83.4375rem; top:61.8137rem; }
+.section-about .about__if-you-are-looking-for-effective-a { left:83.4375rem; top:65.2188rem; letter-spacing:-0.0174rem; }
+
+/* Banner section layout */
+.section-banner .banner__shape-1 { left:0rem; top:0rem; }
+.section-banner .banner__shape-2 { left:30rem; top:0rem; }
+.section-banner .banner__shape-3 { left:60rem; top:0rem; }
+.section-banner .banner__shape-4 { left:90rem; top:0rem; }
+.section-banner .banner__logo-is-an-important-element-of-yo { left:35rem; top:6.2512rem; }
+.section-banner .banner__it-is-assumed-that-a-well-prepared { left:35rem; top:12.1562rem; letter-spacing:-0.0144rem; }
+.section-banner .banner__read-more { left:35.0625rem; top:22.6219rem; }
+.section-banner .banner__website-design-is-a-complex-and-ad { left:95.0625rem; top:6.2512rem; }
+.section-banner .banner__in-the-design-process-you-can-effe { left:95rem; top:12.1562rem; letter-spacing:-0.016rem; }
+.section-banner .banner__read-more-2 { left:98.125rem; top:22.6875rem; line-height:1.8125rem; }
+.section-banner .banner__shape-5 { left:95rem; top:23.25rem; width:1.9375rem; height:0.25rem; }
+
+/* Features section layout */
+.section-features .features__team-woman { left:60.9375rem; top:10.5625rem; width:43.125rem; height:60.9375rem; }
+.section-features .features__the-features { left:23.4375rem; top:14.7469rem; letter-spacing:0.0156rem; }
+.section-features .features__that-make-our-team-stand-out { left:23.5rem; top:17.7797rem; }
+.section-features .features__checkmark { left:23.25rem; top:31.0625rem; }
+.section-features .features__the-only-and-unique-style { left:26.6875rem; top:30.9344rem; }
+.section-features .features__checkmark-2 { left:23.25rem; top:34.4375rem; }
+.section-features .features__modern-technologies { left:26.75rem; top:34.3094rem; letter-spacing:-0.0132rem; }
+.section-features .features__checkmark-3 { left:23.25rem; top:37.8125rem; }
+.section-features .features__proprietary-solutions-for-companie { left:26.75rem; top:37.6219rem; }
+.section-features .features__checkmark-4 { left:23.25rem; top:41.1875rem; }
+.section-features .features__professional-approach-to-individua { left:26.75rem; top:40.9969rem; letter-spacing:-0.0043rem; }
+.section-features .features__checkmark-5 { left:23.25rem; top:44.5625rem; }
+.section-features .features__innovative-portfolio { left:26.6875rem; top:44.3719rem; letter-spacing:-0.0125rem; }
+.section-features .features__checkmark-6 { left:23.25rem; top:47.9375rem; }
+.section-features .features__exellent-opinion-on-the-internet { left:26.75rem; top:47.8094rem; letter-spacing:-0.0078rem; }
+.section-features .features__checkmark-7 { left:23.25rem; top:51.3125rem; }
+.section-features .features__access-to-huge-photo-collections { left:26.625rem; top:51.1844rem; letter-spacing:-0.0176rem; }
+.section-features .features__learn-more { left:23.5625rem; top:57.875rem; width:17rem; height:4.25rem; }
+
+/* Portfolio section layout */
+.section-portfolio .portfolio__our-portfolio { left:41.25rem; top:9.4969rem; width:37.5rem; letter-spacing:0.0289rem; }
+.section-portfolio .portfolio__latest-best-projects { left:28.75rem; top:12.5922rem; width:62.5rem; }
+.section-portfolio .portfolio__check-out-our-latest-projects-and { left:25.25rem; top:20.6844rem; width:68.75rem; letter-spacing:-0.0078rem; line-height:1.875rem; }
+.section-portfolio .portfolio__shape-1 { left:0rem; top:29.25rem; }
+.section-portfolio .portfolio__shape-2 { left:30rem; top:29.25rem; }
+.section-portfolio .portfolio__shape-3 { left:60rem; top:29.25rem; }
+.section-portfolio .portfolio__shape-4 { left:90rem; top:29.25rem; }
+.section-portfolio .portfolio__shape-5 { left:0rem; top:56.125rem; }
+.section-portfolio .portfolio__shape-6 { left:30rem; top:56.125rem; }
+.section-portfolio .portfolio__shape-7 { left:60rem; top:56.125rem; }
+.section-portfolio .portfolio__shape-8 { left:90rem; top:56.125rem; }
+.section-portfolio .portfolio__shape-9 { left:30rem; top:45.875rem; width:30rem; height:10.25rem; }
+.section-portfolio .portfolio__awesome-design-bag { left:30.3125rem; top:49.0013rem; width:29.375rem; }
+.section-portfolio .portfolio__branding { left:30.3438rem; top:51.4062rem; width:29.375rem; }
+
+/* Portfolio section layout */
+.section-highlights .highlights__view-more { left:51.8125rem; top:5rem; width:16.4375rem; height:4.25rem; }
+.section-highlights .highlights__shape-1 { left:15.9375rem; top:18.625rem; width:35.625rem; height:48.75rem; }
+.section-highlights .highlights__our-interior { left:60.9375rem; top:24.9344rem; letter-spacing:0.0364rem; }
+.section-highlights .highlights__get-to-know-our-agency-even-closer { left:60.9375rem; top:27.9672rem; }
+.section-highlights .highlights__our-agency-creates-something-more { left:60.9375rem; top:41.0938rem; letter-spacing:-0.0092rem; }
+.section-highlights .highlights__we-have-already-completed-over-400 { left:60.9375rem; top:48.0938rem; letter-spacing:-0.0124rem; }
+.section-highlights .highlights__read-more { left:60.9375rem; top:56.9375rem; width:16.5625rem; height:4.25rem; }
+.section-highlights .highlights__shape-2 { left:15.9375rem; top:76.75rem; width:88.125rem; height:0.0625rem; background:#e0e0e0; }
+.section-highlights .highlights__ranking { left:15.9375rem; top:86.1875rem; }
+.section-highlights .highlights__wins-and-prizes { left:22.8125rem; top:86.1888rem; }
+.section-highlights .highlights__over-the-years-we-have-won-prizes { left:22.8125rem; top:89.3438rem; letter-spacing:-0.0107rem; }
+.section-highlights .highlights__growth { left:45.9375rem; top:86.1875rem; }
+.section-highlights .highlights__visitor-growth { left:52.8125rem; top:86.1888rem; }
+.section-highlights .highlights__our-proprietary-system-will-provid { left:52.8125rem; top:89.3438rem; letter-spacing:-0.0112rem; }
+.section-highlights .highlights__cloud { left:75.9375rem; top:86.1875rem; }
+.section-highlights .highlights__data-storage { left:82.8125rem; top:86.1888rem; }
+.section-highlights .highlights__we-provide-effective-storage-of-al { left:82.8125rem; top:89.3438rem; letter-spacing:-0.0234rem; }
+
+/* Highlights section layout */
+.section-technology .technology__shape-1 { left:0rem; top:0rem; width:15.9375rem; height:36.375rem; }
+.section-technology .technology__shape-2 { left:66.5625rem; top:0rem; width:53.4375rem; height:36.375rem; }
+.section-technology .technology__shape-3 { left:15.9375rem; top:-9.375rem; width:50.625rem; height:55.125rem; background:#f5f5f5; z-index:2; }
+.section-technology .technology__best-solutions { left:23.5rem; top:0.1219rem; letter-spacing:0.0134rem; }
+.section-technology .technology__only-the-latest-technologies { left:23.5rem; top:3.1547rem; letter-spacing:-0.0083rem; }
+.section-technology .technology__we-often-get-people-who-have-been { left:23.4375rem; top:16.2812rem; letter-spacing:-0.0127rem; }
+.section-technology .technology__we-know-how-much-a-company-can-gai { left:23.4375rem; top:23.2812rem; letter-spacing:-0.0174rem; }
+.section-technology .technology__learn-more { left:23.4375rem; top:32.125rem; width:17rem; height:4.25rem; z-index:3; }
+
+/* Technology section layout */
+.section-clients .clients__logo-logoipsum { left:15.9375rem; top:18.75rem; }
+.section-clients .clients__logo-sass { left:35.4375rem; top:18.75rem; }
+.section-clients .clients__logo-behance { left:55rem; top:18.75rem; }
+.section-clients .clients__logo-envato { left:74.5625rem; top:18.75rem; }
+.section-clients .clients__logo-jquery { left:94.0625rem; top:18.75rem; }
+
+/* Clients section layout */
+.section-testimonials .testimonials__shape-decoration { left:0rem; top:5.125rem; width:11.25rem; height:14.75rem; }
+.section-testimonials .testimonials__shape-stripes { left:39.6875rem; top:0rem; width:4.375rem; height:4.375rem; }
+.section-testimonials .testimonials__shape-circle { left:89.6875rem; top:10rem; width:8.75rem; height:8.75rem; }
+.section-testimonials .testimonials__shape-arrows { left:7.1875rem; top:58.125rem; width:8.75rem; height:2.625rem; }
+.section-testimonials .testimonials__shape-zigzag { left:101.6875rem; top:58.25rem; width:12.0625rem; height:1.25rem; }
+.section-testimonials .testimonials__testimonials { left:41.25rem; top:9.4969rem; width:37.5rem; letter-spacing:0.0104rem; }
+.section-testimonials .testimonials__customer-words { left:28.75rem; top:12.5297rem; width:62.5rem; }
+.section-testimonials .testimonials__shape-1 { left:15.9375rem; top:22.5rem; width:28.125rem; height:26.0625rem; }
+.section-testimonials .testimonials__awesome-projects-professional-appr { left:16.25rem; top:28.9062rem; width:27.5rem; letter-spacing:-0.023rem; }
+.section-testimonials .testimonials__daniel-mckenlly { left:16.25rem; top:38.0013rem; width:27.5rem; }
+.section-testimonials .testimonials__individual-client { left:16.2812rem; top:40.6562rem; width:27.5rem; letter-spacing:-0.011rem; }
+.section-testimonials .testimonials__shape-2 { left:45.9375rem; top:22.5rem; width:28.125rem; height:27.8125rem; }
+.section-testimonials .testimonials__my-old-website-got-a-new-life-than { left:46.2188rem; top:28.9062rem; width:27.5rem; letter-spacing:-0.0112rem; }
+.section-testimonials .testimonials__elizabeth-smiths { left:46.2188rem; top:39.7513rem; width:27.5rem; }
+.section-testimonials .testimonials__themeforest { left:46.2812rem; top:42.4062rem; width:27.5rem; }
+.section-testimonials .testimonials__shape-3 { left:75.9375rem; top:22.5rem; width:28.125rem; height:26.0625rem; }
+.section-testimonials .testimonials__i-highly-recommend-agency-services { left:76.25rem; top:28.9062rem; width:27.5rem; letter-spacing:-0.0104rem; }
+.section-testimonials .testimonials__adam-tylor { left:76.25rem; top:38.0013rem; width:27.5rem; }
+.section-testimonials .testimonials__envato-team { left:76.25rem; top:40.6562rem; width:27.5rem; letter-spacing:-0.0114rem; }
+.section-testimonials .testimonials__shape-4 { left:58.5rem; top:55.375rem; width:1rem; height:1rem; border-radius:50%; }
+.section-testimonials .testimonials__shape-5 { left:60rem; top:55.625rem; width:0.5rem; height:0.5rem; border-radius:50%; }
+.section-testimonials .testimonials__shape-6 { left:61rem; top:55.625rem; width:0.5rem; height:0.5rem; border-radius:50%; }
+
+/* Testimonials section layout */
+.section-blog .blog__from-the-blog { left:41.2812rem; top:9.4969rem; width:37.5rem; letter-spacing:0.0144rem; }
+.section-blog .blog__recent-news { left:28.75rem; top:12.5922rem; width:62.5rem; }
+.section-blog .blog__shape-1 { left:15.9375rem; top:22.5rem; }
+.section-blog .blog__03-jan-2022-by-robert-daniels { left:15.9375rem; top:40.7812rem; letter-spacing:-0.0086rem; }
+.section-blog .blog__why-is-it-worth-investing-in-new-s { left:15.9375rem; top:43.8763rem; }
+.section-blog .blog__donec-eget-eros-vel-ante-vehicula { left:15.9375rem; top:49.5312rem; letter-spacing:-0.007rem; }
+.section-blog .blog__shape-2 { left:38.4375rem; top:22.5rem; }
+.section-blog .blog__16-dec-2021-by-sandra-owen { left:38.5625rem; top:40.7812rem; }
+.section-blog .blog__graphic-design-at-home-or-office-i { left:38.4375rem; top:43.8763rem; }
+.section-blog .blog__nullam-aliquet-nibh-quis-semper-po { left:38.4375rem; top:49.5312rem; }
+.section-blog .blog__shape-3 { left:60.9375rem; top:22.5rem; }
+.section-blog .blog__22-nov-2020-by-robert-daniels { left:60.9375rem; top:40.7812rem; letter-spacing:-0.0086rem; }
+.section-blog .blog__graphic-trends-in-the-upcoming-202 { left:60.9375rem; top:43.8763rem; }
+.section-blog .blog__aenean-ut-gravida-dui-sed-id-est-q { left:60.875rem; top:49.5312rem; letter-spacing:-0.0099rem; }
+.section-blog .blog__shape-4 { left:83.4375rem; top:22.5rem; }
+.section-blog .blog__01-may-2020-by-admin { left:83.4375rem; top:40.7812rem; letter-spacing:-0.0063rem; }
+.section-blog .blog__designing-mobile-applications-in-f { left:83.4375rem; top:43.8763rem; }
+.section-blog .blog__integer-dolor-urna-porttitor-tempo { left:83.375rem; top:49.5312rem; letter-spacing:-0.0069rem; }
+
+/* Blog section layout */
+.section-social .social__urho-creative-studio { left:16rem; top:3.9688rem; letter-spacing:0.0437rem; }
+.section-social .social__logo-urho { left:58.1875rem; top:3rem; width:5.4375rem; height:3.125rem; }
+.section-social .social__social-twitter { left:93.5625rem; top:3.5625rem; width:2.0625rem; height:2.1875rem; }
+.section-social .social__social-facebook { left:96.875rem; top:3.5625rem; width:1.25rem; height:2.1875rem; }
+.section-social .social__social-instagram { left:99.5rem; top:3.5625rem; width:1.75rem; height:2.1875rem; }
+.section-social .social__social-linkedin { left:102.375rem; top:3.5625rem; width:1.875rem; height:2.1875rem; }
+
+/* Social section layout */
+.section-footer .footer__about-our-agency { left:15.9375rem; top:9.3763rem; }
+.section-footer .footer__contact-info { left:38.4375rem; top:9.4388rem; }
+.section-footer .footer__navigation { left:60.9375rem; top:9.4388rem; }
+.section-footer .footer__useful-links { left:83.4375rem; top:9.4388rem; }
+.section-footer .footer__together-with-our-clients-we-still { left:15.9375rem; top:13.0312rem; letter-spacing:-0.0187rem; }
+.section-footer .footer__read-more { left:15.9375rem; top:25.0312rem; }
+.section-footer .footer__contact-location { left:38.25rem; top:12.75rem; width:2.125rem; height:2rem; }
+.section-footer .footer__contact-email { left:38.25rem; top:19.5625rem; width:2.125rem; height:1.9375rem; }
+.section-footer .footer__contact-phone { left:38.25rem; top:24.4375rem; width:2.125rem; height:2.125rem; }
+.section-footer .footer__1244-mission-college-blvd-santa-cl { left:41.5rem; top:13.0312rem; letter-spacing:-0.0075rem; }
+.section-footer .footer__office-urhocreative-com-info-urhoc { left:41.4375rem; top:19.7812rem; letter-spacing:-0.019rem; }
+.section-footer .footer__1-408-888-1700-1-408-888-1900 { left:41.4375rem; top:24.7812rem; }
+.section-footer .footer__home { left:63.25rem; top:13.1562rem; }
+.section-footer .footer__navigation-arrow { left:61.3125rem; top:13.4375rem; }
+.section-footer .footer__about { left:63.6875rem; top:16.4062rem; letter-spacing:-0.025rem; }
+.section-footer .footer__navigation-double-arrow { left:61.3125rem; top:16.6875rem; }
+.section-footer .footer__portfolio { left:63.25rem; top:19.5938rem; letter-spacing:-0.0278rem; }
+.section-footer .footer__navigation-arrow-2 { left:61.3125rem; top:19.9375rem; }
+.section-footer .footer__blog { left:63.25rem; top:22.8438rem; letter-spacing:-0.0312rem; }
+.section-footer .footer__navigation-arrow-3 { left:61.3125rem; top:23.1875rem; }
+.section-footer .footer__services { left:63.1875rem; top:26.1562rem; letter-spacing:-0.0156rem; }
+.section-footer .footer__navigation-arrow-4 { left:61.3125rem; top:26.4375rem; }
+.section-footer .footer__contact { left:63.1875rem; top:29.4062rem; letter-spacing:-0.0268rem; }
+.section-footer .footer__navigation-arrow-5 { left:61.3125rem; top:29.6875rem; }
+.section-footer .footer__our-portfolio-on-dribbble { left:85.6875rem; top:13.1562rem; letter-spacing:-0.0075rem; }
+.section-footer .footer__navigation-arrow-6 { left:83.8125rem; top:13.4375rem; }
+.section-footer .footer__free-graphic-materials { left:85.75rem; top:16.4062rem; letter-spacing:-0.0085rem; }
+.section-footer .footer__navigation-arrow-7 { left:83.8125rem; top:16.6875rem; }
+.section-footer .footer__additional-design-elements { left:85.625rem; top:19.6562rem; letter-spacing:-0.012rem; }
+.section-footer .footer__navigation-arrow-8 { left:83.8125rem; top:19.9375rem; }
+.section-footer .footer__fact-from-the-world-of-design { left:86.25rem; top:22.9062rem; letter-spacing:-0.0194rem; }
+.section-footer .footer__navigation-double-arrow-2 { left:83.8125rem; top:23.1875rem; }
+.section-footer .footer__copyright-and-information { left:85.6875rem; top:26.1562rem; letter-spacing:-0.01rem; }
+.section-footer .footer__navigation-arrow-9 { left:83.8125rem; top:26.4375rem; }
+.section-footer .footer__shape-1 { left:15.9375rem; top:40.375rem; width:88.125rem; height:0.125rem; opacity:.35; }
+.section-footer .footer__2022-urho-creative-studio-template { left:31.875rem; top:43.5938rem; width:56.25rem; letter-spacing:0.0125rem; }
+
+/* ========================================================================
+   Responsive layout: stack content and hide decorative desktop details
+   ======================================================================== */
+@media (max-width: 900px) {
+
+  html {
+    font-size: 16px;
+  }
+
+  .section-content {
+    width: 100%;
+    height: auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Keep the hero header compact and usable on phones. */
+  .section-hero .section-content {
+    min-height: 0;
+    padding: 24px 20px 56px;
+    gap: 18px;
+  }
+
+  .section-hero .hero__logo-urho {
+    order: -4;
+    width: 72px !important;
+    height: 42px !important;
+    align-self: flex-start;
+  }
+
+  .section-hero .hero__hero-menu {
+    position: absolute !important;
+    top: 24px !important;
+    right: 20px !important;
+    left: auto !important;
+    order: -3;
+    width: 42px !important;
+    height: 28px !important;
+    padding: 4px;
+    align-self: flex-end;
+    cursor: pointer;
+  }
+
+  .section-hero .hero-navigation {
+    order: -2;
+    width: 100%;
+  }
+
+  .section-hero .hero__get-a-quote {
+    order: -1;
+    align-self: flex-start;
+  }
+
+  .section-hero .hero__offer-for-individual { order: 1; }
+  .section-hero .hero__we-create-great-better-solutions { order: 2; }
+  .section-hero .hero__the-sense-of-advertising-changes-e { order: 3; }
+  .section-hero .hero__read-more { order: 4; }
+  .section-hero .hero__hero-person {
+    order: 5;
+    max-width: min(82%, 360px);
+    align-self: center;
+  }
+
+  .page-section {
+    height: auto !important;
+    padding: 48px 0;
+  }
+
+  .positioned-item {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+    text-align: left !important;
+    line-height: 1.4 !important;
+  }
+
+  .desktop-line-break { display: none; }
+  img.decoration-image { display: none !important; }
+  .section-banner { background: #212121 !important; }
+
+  .hero-navigation {
+    display: none;
+    order: -1;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-navigation.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-navigation .positioned-item {
+    display: block;
+    padding: 8px 10px;
+  }
+
+  /* Remove desktop-only shapes and adapt section colors. */
+  .section-banner div.positioned-item:empty,
+  .section-technology div.positioned-item:empty,
+  .section-portfolio div.positioned-item:empty,
+  .section-testimonials div.positioned-item:empty {
+    display: none !important;
+  }
+
+  .section-testimonials .text-gray,
+  .section-testimonials .text-dark,
+  .section-testimonials .text-blue {
+    color: #fff !important;
+  }
+
+  .section-portfolio .positioned-item.text-dark { color: #212121; }
+
+  img.positioned-item {
+    max-width: 100%;
+    height: auto !important;
+    width: auto !important;
+    align-self: flex-start;
+  }
+
+  img.person-image {
+    max-width: 70%;
+    align-self: center;
+  }
+
+  .centered-content {
+    display: inline-flex;
+    padding: 14px 26px;
+    align-self: flex-start;
+    max-width: 100%;
+  }
+
+  .section-social .section-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .section-social .social__urho-creative-studio {
+    flex: 1 1 100%;
+    order: -2;
+  }
+
+  .section-social .social__logo-urho {
+    width: 68px !important;
+    height: 40px !important;
+  }
+
+  .section-social a.asset-icon {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px;
+  }
+
+  .section-social a.asset-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .section-clients .section-content {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+  }
+
+  .section-clients img.brand-logo-size {
+    width: min(120px, 26vw) !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  .text-display { font-size: 44px; }
+  .heading-large { font-size: 34px; }
+  .heading-medium { font-size: 20px; }
+  .text-large { font-size: 17px; }
+  .text-body { font-size: 16px; }
+  .text-small { font-size: 15px; }
+
+  div.positioned-item:empty {
+    display: block;
+    height: 200px !important;
+    width: 100% !important;
+  }
+
+  /* Logos and decorative icons are hidden on narrow screens. */
+  .page-section > .section-content > img.asset-icon.positioned-item {
+    display: none;
+  }
+}
